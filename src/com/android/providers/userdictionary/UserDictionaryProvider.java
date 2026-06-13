@@ -329,7 +329,7 @@ public class UserDictionaryProvider extends ContentProvider {
             final int imeInfoCount = imeInfos.size();
             for (int i = 0; i < imeInfoCount; i++) {
                 InputMethodInfo imeInfo = imeInfos.get(i);
-                if (imeInfo.getServiceInfo().applicationInfo.uid == callingUid
+                if (imeInfo.getServiceInfo().getUid() == callingUid
                         && imeInfo.getPackageName().equals(callingPackage)) {
                     return true;
                 }
@@ -340,7 +340,7 @@ public class UserDictionaryProvider extends ContentProvider {
                 mTextServiceManager == null ? null : mTextServiceManager.getEnabledSpellCheckers();
         if (scInfos != null) {
             for (SpellCheckerInfo scInfo : scInfos) {
-                if (scInfo.getServiceInfo().applicationInfo.uid == callingUid
+                if (scInfo.getServiceInfo().getUid() == callingUid
                         && scInfo.getPackageName().equals(callingPackage)) {
                     return true;
                 }
